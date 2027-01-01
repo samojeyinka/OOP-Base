@@ -22,8 +22,6 @@ Copy the example files locally and add your values before running connected serv
 - Frontend: `.env.example` -> `.env`
 - Backend: `backend/.env.example` -> `backend/.env`
 
-Do not commit `.env` files or credentials.
-
 ## Local Development
 
 Prerequisites: Node.js 20+ and npm 10+.
