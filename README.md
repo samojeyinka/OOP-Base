@@ -1,77 +1,30 @@
 # OOP-Base
 
-Interactive Python Object-Oriented Programming (OOP) learning and assessment platform. Students write Python implementations directly in the browser, submit solutions, and receive automated behavioural and structural evaluations across progressive OOP learning paths.
+Interactive Python Object-Oriented Programming (OOP) learning and assessment platform. Students write Python implementations directly in the browser, submit solutions, and receive automated evaluations across structured OOP learning paths.
 
-## Technology Stack
+## Tech Stack
 
 ### Frontend
-- React 19 + TypeScript 6
-- Vite 8 + Oxlint
-- Planned: Tailwind CSS, Monaco Editor, React Router, TanStack Query, Axios, React Hook Form, Zod
+- React 19, TypeScript, Vite
+- Tailwind CSS
+- React Router, TanStack Query, Axios
 
-### Backend (planned starting Phase 3)
-- Python 3.13
-- FastAPI + Pydantic
-- MongoDB Atlas (database name: `oopbase`) via PyMongo async API
-- JWT authentication and modern password hashing
-- Isolated Python execution environment for student submissions
-
-## Project Structure
-
-```text
-OOPBASE/
-├── public/
-│   └── favicon.svg
-├── src/
-│   ├── assets/
-│   ├── components/
-│   │   ├── common/
-│   │   └── layout/
-│   ├── features/
-│   ├── hooks/
-│   ├── lib/
-│   ├── pages/
-│   ├── types/
-│   ├── App.tsx
-│   ├── index.css
-│   └── main.tsx
-├── backend/
-│   ├── app/
-│   │   ├── api/
-│   │   │   └── v1/
-│   │   │       └── endpoints/
-│   │   ├── core/
-│   │   ├── db/
-│   │   ├── execution/
-│   │   ├── models/
-│   │   ├── schemas/
-│   │   └── services/
-│   ├── tests/
-│   ├── .env.example
-│   └── README.md
-├── .env.example
-├── .gitignore
-├── .oxlintrc.json
-├── index.html
-├── package.json
-├── package-lock.json
-├── README.md
-├── tsconfig.app.json
-├── tsconfig.json
-├── tsconfig.node.json
-└── vite.config.ts
-```
+### Backend
+- Python, FastAPI, Pydantic
+- MongoDB Atlas (PyMongo async API)
+- JWT authentication and password hashing
+- Isolated Python code execution environment
 
 ## Environment Variables
 
-Copy the example files locally and populate them with real values before running connected services:
+Copy the example files locally and add your values before running connected services:
 
-- Frontend: `.env.example` -> `.env` (`VITE_API_BASE_URL`)
-- Backend: `backend/.env.example` -> `backend/.env` (`MONGODB_URI`, `MONGODB_DB_NAME=oopbase`, `JWT_SECRET_KEY`, `CORS_ORIGINS`, etc.)
+- Frontend: `.env.example` -> `.env`
+- Backend: `backend/.env.example` -> `backend/.env`
 
-Never commit `.env` files or credentials.
+Do not commit `.env` files or credentials.
 
-## Local Frontend Setup
+## Local Development
 
 Prerequisites: Node.js 20+ and npm 10+.
 
@@ -86,7 +39,3 @@ Checks:
 npm run lint
 npm run build
 ```
-
-## Backend Setup
-
-Backend dependencies and application code will be added starting in Phase 3 (`feature/backend-foundation`). See [backend/README.md](backend/README.md) for the directory layout.
