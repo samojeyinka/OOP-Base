@@ -32,6 +32,10 @@ class Settings(BaseSettings):
 
     cors_origins: str = 'http://localhost:5173'
 
+    jwt_secret_key: str | None = None
+    jwt_algorithm: str = 'HS256'
+    access_token_expire_minutes: int = Field(default=30, ge=1, le=10080)
+
     @field_validator('api_v1_prefix')
     @classmethod
     def validate_api_prefix(cls, value: str) -> str:

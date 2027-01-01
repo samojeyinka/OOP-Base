@@ -4,12 +4,15 @@ import time
 
 from fastapi import FastAPI, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
+from pymongo.errors import PyMongoError
 
 from app.api.v1.router import api_router
 from app.core.config import Settings, get_settings
 from app.core.exceptions import register_exception_handlers
 from app.core.logging import configure_logging, get_logger
 from app.db.client import DatabaseManager
+from app.db.repositories.token_repository import TokenRepository
+from app.db.repositories.user_repository import UserRepository
 
 logger = get_logger(__name__)
 
@@ -27,6 +30,13 @@ def create_app(
         application.state.db_manager = active_db_manager
         application.state.settings = active_settings
         await active_db_manager.connect(active_settings)
+        if active_db_manager.is_configured and db_manager is None:
+            try:
+                database = active_db_manager.get_database()
+                await UserRepository(database).ensure_indexes()
+                await TokenRepository(database).ensure_indexes()
+            except PyMongoError as exc:
+                logger.warning('Skipping index initialization on startup: %s', exc)
         logger.info('Starting %s (%s)', active_settings.app_name, active_settings.app_env)
         try:
             yield
