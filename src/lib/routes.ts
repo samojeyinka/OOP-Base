@@ -3,8 +3,8 @@ export const ROUTES = {
   login: '/login',
   register: '/register',
   dashboard: '/dashboard',
-  paths: '/paths',
-  exercises: '/exercises',
+  topics: '/topics',
+  problems: '/problems',
   progress: '/progress',
   profile: '/profile',
 } as const

@@ -58,7 +58,7 @@ export function LoginPage() {
         <div className="space-y-1.5">
           <h1 className="text-2xl font-semibold tracking-tight text-ink">Sign in</h1>
           <p className="text-sm text-ink-secondary">
-            Continue your Python OOP learning paths and submissions.
+            Continue your Python OOP topics and submissions.
           </p>
         </div>
 

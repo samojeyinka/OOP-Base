@@ -22,8 +22,8 @@ function App() {
             <Route path={ROUTES.home} element={<HomePage />} />
             <Route path={ROUTES.login} element={<LoginPage />} />
             <Route path={ROUTES.register} element={<RegisterPage />} />
-            <Route path={ROUTES.paths} element={<PathsPage />} />
-            <Route path={ROUTES.exercises} element={<ExercisesPage />} />
+            <Route path={ROUTES.topics} element={<PathsPage />} />
+            <Route path={ROUTES.problems} element={<ExercisesPage />} />
             <Route element={<ProtectedRoute />}>
               <Route path={ROUTES.dashboard} element={<DashboardPage />} />
               <Route path={ROUTES.progress} element={<ProgressPage />} />
