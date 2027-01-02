@@ -1,10 +1,10 @@
 import { ArrowLeft, CheckCircle2, Clock } from 'lucide-react'
 import { Link, useParams } from 'react-router-dom'
 import { Badge, Card, ErrorState, LoadingState } from '../components/common'
+import { CodeWorkspace } from '../features/editor/components/CodeWorkspace'
 import { ExamplesList } from '../features/problems/components/ExamplesList'
 import { HintsPanel } from '../features/problems/components/HintsPanel'
 import { ProblemNavigation } from '../features/problems/components/ProblemNavigation'
-import { StarterCodePreview } from '../features/problems/components/StarterCodePreview'
 import { useProblemDetail, useProblems } from '../features/problems/useProblems'
 import { ApiClientError } from '../lib/apiError'
 import { ROUTES } from '../lib/routes'
@@ -111,8 +111,8 @@ export function ProblemDetailPage() {
         </div>
       </header>
 
-      <div className="grid gap-8 lg:grid-cols-12">
-        <div className="space-y-8 lg:col-span-7">
+      <div className="grid gap-6 xl:grid-cols-12">
+        <div className="space-y-8 xl:col-span-5">
           <section className="space-y-3">
             <h2 className="text-base font-semibold text-ink">Description</h2>
             <p className="text-sm leading-relaxed text-ink-secondary">{problem.description}</p>
@@ -154,18 +154,11 @@ export function ProblemDetailPage() {
           ) : null}
         </div>
 
-        <aside className="space-y-4 lg:col-span-5">
-          <div className="space-y-3 lg:sticky lg:top-24">
-            <h2 className="text-base font-semibold text-ink">Starter code</h2>
-            <StarterCodePreview code={problem.starter_code} />
-            <Card className="bg-elevated p-4">
-              <p className="text-xs leading-relaxed text-ink-secondary">
-                Copy the starter template above or get ready to edit and submit directly in the
-                browser once the interactive Python editor is enabled.
-              </p>
-            </Card>
+        <section className="xl:col-span-7" aria-label="Python code workspace">
+          <div className="xl:sticky xl:top-20">
+            <CodeWorkspace problemSlug={problem.slug} starterCode={problem.starter_code} />
           </div>
-        </aside>
+        </section>
       </div>
 
       <ProblemNavigation previous={previousProblem} next={nextProblem} />
