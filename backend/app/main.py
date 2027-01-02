@@ -11,6 +11,7 @@ from app.core.config import Settings, get_settings
 from app.core.exceptions import register_exception_handlers
 from app.core.logging import configure_logging, get_logger
 from app.db.client import DatabaseManager
+from app.db.repositories.submission_repository import SubmissionRepository
 from app.db.repositories.token_repository import TokenRepository
 from app.db.repositories.user_repository import UserRepository
 
@@ -35,6 +36,7 @@ def create_app(
                 database = active_db_manager.get_database()
                 await UserRepository(database).ensure_indexes()
                 await TokenRepository(database).ensure_indexes()
+                await SubmissionRepository(database).ensure_indexes()
             except PyMongoError as exc:
                 logger.warning('Skipping index initialization on startup: %s', exc)
         logger.info('Starting %s (%s)', active_settings.app_name, active_settings.app_env)
