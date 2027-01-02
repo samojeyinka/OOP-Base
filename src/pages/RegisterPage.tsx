@@ -57,7 +57,7 @@ export function RegisterPage() {
         <div className="space-y-1.5">
           <h1 className="text-2xl font-semibold tracking-tight text-ink">Create account</h1>
           <p className="text-sm text-ink-secondary">
-            Start solving practical Python OOP exercises and tracking progress.
+            Start solving practical Python OOP problems and tracking progress.
           </p>
         </div>
 

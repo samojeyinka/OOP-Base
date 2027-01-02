@@ -5,13 +5,13 @@ export function PathsPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Learning Paths"
-        description="Structured Python OOP tracks covering core concepts through advanced design patterns."
+        title="Topics"
+        description="Structured Python OOP topics covering core fundamentals through advanced design challenges."
       />
       <EmptyState
         icon={<Boxes className="h-5 w-5" aria-hidden="true" />}
-        title="No learning paths loaded yet"
-        description="Topic tracks and progressive exercise modules will be populated here when the exercise library is wired up."
+        title="Topic catalog is coming next"
+        description="Dedicated topic pages and problem breakdowns will appear here when the problems catalog is connected."
       />
     </div>
   )

@@ -4,7 +4,7 @@ import type { NavItem } from '../../types/navigation'
 
 export const PRIMARY_NAV_ITEMS: NavItem[] = [
   { label: 'Dashboard', to: ROUTES.dashboard, icon: LayoutDashboard },
-  { label: 'Learning Paths', to: ROUTES.paths, icon: Boxes },
-  { label: 'Exercises', to: ROUTES.exercises, icon: Code2 },
+  { label: 'Topics', to: ROUTES.topics, icon: Boxes },
+  { label: 'Problems', to: ROUTES.problems, icon: Code2 },
   { label: 'Progress', to: ROUTES.progress, icon: TrendingUp },
 ]

@@ -6,7 +6,7 @@ import { ROUTES } from '../lib/routes'
 const highlights = [
   {
     icon: Boxes,
-    title: 'Structured OOP Paths',
+    title: 'Structured OOP Topics',
     description:
       'Progress methodically from classes and constructors to polymorphism, composition, magic methods, and design challenges.',
   },
@@ -14,7 +14,7 @@ const highlights = [
     icon: Code2,
     title: 'Hands-On Python Coding',
     description:
-      'Solve implementation-first exercises directly in the browser with clear requirements, examples, and targeted hints.',
+      'Solve implementation-first problems directly in the browser with clear requirements, examples, and targeted hints.',
   },
   {
     icon: ShieldCheck,
@@ -33,23 +33,23 @@ export function HomePage() {
           Master Python object-oriented design through real implementations.
         </h1>
         <p className="mt-4 max-w-2xl text-base leading-relaxed text-ink-secondary">
-          OOP-Base replaces passive theory quizzes with focused coding challenges built specifically
+          OOP-Base replaces passive theory quizzes with focused coding problems built specifically
           around classes, encapsulation, inheritance, abstraction, and clean object design.
         </p>
 
         <div className="mt-7 flex flex-wrap items-center gap-3">
           <Link
-            to={ROUTES.paths}
+            to={ROUTES.topics}
             className="inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-accent px-5 text-sm font-medium text-slate-950 transition-colors hover:bg-accent-hover"
           >
-            Explore Learning Paths
+            Explore Topics
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
           <Link
-            to={ROUTES.exercises}
+            to={ROUTES.problems}
             className="inline-flex h-11 items-center justify-center rounded-lg border border-line bg-elevated px-5 text-sm font-medium text-ink transition-colors hover:border-line-strong hover:bg-hover"
           >
-            Browse Exercises
+            Browse Problems
           </Link>
         </div>
       </section>
