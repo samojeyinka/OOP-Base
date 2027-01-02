@@ -58,6 +58,33 @@ class InvalidRequestError(AppException):
         )
 
 
+class UnauthorizedError(AppException):
+    def __init__(self, message: str = 'Authentication required.') -> None:
+        super().__init__(
+            message=message,
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            code='unauthorized',
+        )
+
+
+class ConflictError(AppException):
+    def __init__(self, message: str = 'Resource already exists.') -> None:
+        super().__init__(
+            message=message,
+            status_code=status.HTTP_409_CONFLICT,
+            code='conflict',
+        )
+
+
+class ConfigurationError(AppException):
+    def __init__(self, message: str = 'Server configuration is incomplete.') -> None:
+        super().__init__(
+            message=message,
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            code='configuration_error',
+        )
+
+
 def _error_json_response(
     status_code: int,
     message: str,
