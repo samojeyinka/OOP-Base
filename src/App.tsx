@@ -9,6 +9,7 @@ import { HomePage } from './pages/HomePage'
 import { LoginPage } from './pages/LoginPage'
 import { NotFoundPage } from './pages/NotFoundPage'
 import { PathsPage } from './pages/PathsPage'
+import { ProblemDetailPage } from './pages/ProblemDetailPage'
 import { ProfilePage } from './pages/ProfilePage'
 import { ProgressPage } from './pages/ProgressPage'
 import { RegisterPage } from './pages/RegisterPage'
@@ -24,6 +25,7 @@ function App() {
             <Route path={ROUTES.register} element={<RegisterPage />} />
             <Route path={ROUTES.topics} element={<PathsPage />} />
             <Route path={ROUTES.problems} element={<ExercisesPage />} />
+            <Route path={`${ROUTES.problems}/:slug`} element={<ProblemDetailPage />} />
             <Route element={<ProtectedRoute />}>
               <Route path={ROUTES.dashboard} element={<DashboardPage />} />
               <Route path={ROUTES.progress} element={<ProgressPage />} />
