@@ -76,9 +76,12 @@ class ProblemService:
             page_size=page_size,
         )
 
-    def get_problem_by_slug(self, slug: str) -> ProblemDetail:
+    def get_problem_record_by_slug(self, slug: str) -> ProblemRecord:
         normalized = slug.strip().lower()
         for record in self._records:
             if record.slug == normalized:
-                return to_problem_detail(record)
+                return record
         raise ResourceNotFoundError('Problem not found.')
+
+    def get_problem_by_slug(self, slug: str) -> ProblemDetail:
+        return to_problem_detail(self.get_problem_record_by_slug(slug))

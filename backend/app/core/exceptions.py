@@ -67,6 +67,15 @@ class UnauthorizedError(AppException):
         )
 
 
+class ForbiddenError(AppException):
+    def __init__(self, message: str = 'You do not have permission to access this resource.') -> None:
+        super().__init__(
+            message=message,
+            status_code=status.HTTP_403_FORBIDDEN,
+            code='forbidden',
+        )
+
+
 class ConflictError(AppException):
     def __init__(self, message: str = 'Resource already exists.') -> None:
         super().__init__(
